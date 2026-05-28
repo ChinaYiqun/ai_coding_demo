@@ -1,0 +1,134 @@
+{
+  "deploy_f69e9f76cde4": {
+    "id": "deploy_f69e9f76cde4",
+    "decision_id": "decision_65bd6ce4187f",
+    "project_id": "proj_7557e7b42464",
+    "detected_stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "dockerfile": "# syntax=docker/dockerfile:1.6\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n",
+    "docker_compose": "version: \"3.9\"\nservices:\n  app:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DATABASE_URL: ${DATABASE_URL}\n      OPENAI_API_KEY: ${OPENAI_API_KEY}\n      OPENAI_BASE_URL: ${OPENAI_BASE_URL}\n      OPENAI_MODEL: ${OPENAI_MODEL}\n    depends_on:\n      - db\n      - redis\n\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: ${POSTGRES_USER}\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: ${POSTGRES_DB}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    ports:\n      - \"5432:5432\"\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER}\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 10s\nvolumes:\n  pgdata:\n",
+    "env_example": "# Copy this file to .env and fill in real values. NEVER commit .env to git.\n# Placeholders only — replace with your actual configuration.\n\nPOSTGRES_USER=app\nPOSTGRES_PASSWORD=changeme-please\nPOSTGRES_DB=app\nDATABASE_URL=postgresql://app:changeme-please@db:5432/app\n\nOPENAI_API_KEY=your-openai-key-here\nOPENAI_BASE_URL=https://api.openai.com/v1\nOPENAI_MODEL=gpt-4o-mini\n\nREDIS_URL=redis://redis:6379/0\n",
+    "deploy_readme": "# FastAPI 部署\n\n技术栈：FastAPI, PostgreSQL, Redis\n\n## 准备\n\n1. 复制环境变量模板：\n   ```bash\n   cp .env.example .env\n   ```\n2. 在 `.env` 中填入真实配置（数据库密码、API Key 等）。\n\n## 启动\n\n```bash\ndocker compose up -d --build\n```\n\n服务地址：http://localhost:8000\n\n## 查看日志\n\n```bash\ndocker compose logs -f app\n```\n\n## 停止\n\n```bash\ndocker compose down\n```\n\n如需删除数据卷（会丢失数据库数据）：\n\n```bash\ndocker compose down -v\n```\n\n## 数据库迁移\n\n进入应用容器执行迁移命令：\n\n```bash\ndocker compose exec app <你的迁移命令>\n```\n\n## 常见错误排查\n\n- **容器起不来**：`docker compose logs app` 查看启动错误。\n- **数据库连不上**：确认 `.env` 中的 `DATABASE_URL` 与 compose 中 service 名一致（`db`），并等待健康检查通过。\n- **端口冲突**：修改 compose 中的端口映射或停止占用端口的进程。\n- **拉取镜像慢**：可在 Docker 配置 registry mirror。\n\n## 安全提示\n\n- `.env` 已在 `.dockerignore` 中排除，请勿提交到 Git。\n- 不要在镜像中硬编码 API Key，使用环境变量注入。\n- 部署到 VPS 后建议在前置 Nginx / Caddy 上启用 HTTPS。\n- License 评估只是风险提示，不构成法律意见。\n",
+    "nginx_conf": "",
+    "target": "local",
+    "notes": [
+      "已检测到原项目自带 Dockerfile，建议优先复用，本模板可作为参考。",
+      "已检测到原项目自带 docker-compose，建议优先复用。",
+      "生成的 .env.example 仅含占位符，不包含真实密钥。"
+    ],
+    "has_existing_dockerfile": true,
+    "has_existing_compose": true,
+    "start_command": "docker compose up -d --build",
+    "stop_command": "docker compose down",
+    "logs_command": "docker compose logs -f",
+    "troubleshooting": [
+      "容器起不来：执行 `docker compose logs app` 查看启动错误，确认依赖镜像构建成功。",
+      "数据库连不上：检查 `.env` 中 `DATABASE_URL` 与 compose 中 service 名一致，并等待 db 健康检查通过。",
+      "端口冲突：修改 compose 中 ports 映射的宿主机端口，或停止占用该端口的进程。",
+      "拉镜像慢：在 Docker Desktop / daemon.json 中配置国内 registry mirror。"
+    ],
+    "legal_notice": "License 评估只是风险提示，不构成法律意见。",
+    "created_at": "2026-05-28T02:34:58.046956Z"
+  },
+  "deploy_00e2c1083c1e": {
+    "id": "deploy_00e2c1083c1e",
+    "decision_id": "decision_65bd6ce4187f",
+    "project_id": "proj_7557e7b42464",
+    "detected_stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "dockerfile": "# syntax=docker/dockerfile:1.6\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n",
+    "docker_compose": "version: \"3.9\"\nservices:\n  app:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DATABASE_URL: ${DATABASE_URL}\n      OPENAI_API_KEY: ${OPENAI_API_KEY}\n      OPENAI_BASE_URL: ${OPENAI_BASE_URL}\n      OPENAI_MODEL: ${OPENAI_MODEL}\n    depends_on:\n      - db\n      - redis\n\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: ${POSTGRES_USER}\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: ${POSTGRES_DB}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    ports:\n      - \"5432:5432\"\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER}\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 10s\nvolumes:\n  pgdata:\n",
+    "env_example": "# Copy this file to .env and fill in real values. NEVER commit .env to git.\n# Placeholders only — replace with your actual configuration.\n\nPOSTGRES_USER=app\nPOSTGRES_PASSWORD=changeme-please\nPOSTGRES_DB=app\nDATABASE_URL=postgresql://app:changeme-please@db:5432/app\n\nOPENAI_API_KEY=your-openai-key-here\nOPENAI_BASE_URL=https://api.openai.com/v1\nOPENAI_MODEL=gpt-4o-mini\n\nREDIS_URL=redis://redis:6379/0\n",
+    "deploy_readme": "# FastAPI 部署\n\n技术栈：FastAPI, PostgreSQL, Redis\n\n## 准备\n\n1. 复制环境变量模板：\n   ```bash\n   cp .env.example .env\n   ```\n2. 在 `.env` 中填入真实配置（数据库密码、API Key 等）。\n\n## 启动\n\n```bash\ndocker compose up -d --build\n```\n\n服务地址：http://localhost:8000\n\n## 查看日志\n\n```bash\ndocker compose logs -f app\n```\n\n## 停止\n\n```bash\ndocker compose down\n```\n\n如需删除数据卷（会丢失数据库数据）：\n\n```bash\ndocker compose down -v\n```\n\n## 数据库迁移\n\n进入应用容器执行迁移命令：\n\n```bash\ndocker compose exec app <你的迁移命令>\n```\n\n## 常见错误排查\n\n- **容器起不来**：`docker compose logs app` 查看启动错误。\n- **数据库连不上**：确认 `.env` 中的 `DATABASE_URL` 与 compose 中 service 名一致（`db`），并等待健康检查通过。\n- **端口冲突**：修改 compose 中的端口映射或停止占用端口的进程。\n- **拉取镜像慢**：可在 Docker 配置 registry mirror。\n\n## 安全提示\n\n- `.env` 已在 `.dockerignore` 中排除，请勿提交到 Git。\n- 不要在镜像中硬编码 API Key，使用环境变量注入。\n- 部署到 VPS 后建议在前置 Nginx / Caddy 上启用 HTTPS。\n- License 评估只是风险提示，不构成法律意见。\n",
+    "nginx_conf": "",
+    "target": "local",
+    "notes": [
+      "已检测到原项目自带 Dockerfile，建议优先复用，本模板可作为参考。",
+      "已检测到原项目自带 docker-compose，建议优先复用。",
+      "生成的 .env.example 仅含占位符，不包含真实密钥。"
+    ],
+    "has_existing_dockerfile": true,
+    "has_existing_compose": true,
+    "start_command": "docker compose up -d --build",
+    "stop_command": "docker compose down",
+    "logs_command": "docker compose logs -f",
+    "troubleshooting": [
+      "容器起不来：执行 `docker compose logs app` 查看启动错误，确认依赖镜像构建成功。",
+      "数据库连不上：检查 `.env` 中 `DATABASE_URL` 与 compose 中 service 名一致，并等待 db 健康检查通过。",
+      "端口冲突：修改 compose 中 ports 映射的宿主机端口，或停止占用该端口的进程。",
+      "拉镜像慢：在 Docker Desktop / daemon.json 中配置国内 registry mirror。"
+    ],
+    "legal_notice": "License 评估只是风险提示，不构成法律意见。",
+    "created_at": "2026-05-28T02:34:58.057148Z"
+  },
+  "deploy_bf4be095c709": {
+    "id": "deploy_bf4be095c709",
+    "decision_id": "decision_3a2a10101d0e",
+    "project_id": "proj_abd12200f1b8",
+    "detected_stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "dockerfile": "# syntax=docker/dockerfile:1.6\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n",
+    "docker_compose": "version: \"3.9\"\nservices:\n  app:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DATABASE_URL: ${DATABASE_URL}\n      OPENAI_API_KEY: ${OPENAI_API_KEY}\n      OPENAI_BASE_URL: ${OPENAI_BASE_URL}\n      OPENAI_MODEL: ${OPENAI_MODEL}\n    depends_on:\n      - db\n      - redis\n\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: ${POSTGRES_USER}\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: ${POSTGRES_DB}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    ports:\n      - \"5432:5432\"\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER}\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 10s\nvolumes:\n  pgdata:\n",
+    "env_example": "# Copy this file to .env and fill in real values. NEVER commit .env to git.\n# Placeholders only — replace with your actual configuration.\n\nPOSTGRES_USER=app\nPOSTGRES_PASSWORD=changeme-please\nPOSTGRES_DB=app\nDATABASE_URL=postgresql://app:changeme-please@db:5432/app\n\nOPENAI_API_KEY=your-openai-key-here\nOPENAI_BASE_URL=https://api.openai.com/v1\nOPENAI_MODEL=gpt-4o-mini\n\nREDIS_URL=redis://redis:6379/0\n",
+    "deploy_readme": "# FastAPI 部署\n\n技术栈：FastAPI, PostgreSQL, Redis\n\n## 准备\n\n1. 复制环境变量模板：\n   ```bash\n   cp .env.example .env\n   ```\n2. 在 `.env` 中填入真实配置（数据库密码、API Key 等）。\n\n## 启动\n\n```bash\ndocker compose up -d --build\n```\n\n服务地址：http://localhost:8000\n\n## 查看日志\n\n```bash\ndocker compose logs -f app\n```\n\n## 停止\n\n```bash\ndocker compose down\n```\n\n如需删除数据卷（会丢失数据库数据）：\n\n```bash\ndocker compose down -v\n```\n\n## 数据库迁移\n\n进入应用容器执行迁移命令：\n\n```bash\ndocker compose exec app <你的迁移命令>\n```\n\n## 常见错误排查\n\n- **容器起不来**：`docker compose logs app` 查看启动错误。\n- **数据库连不上**：确认 `.env` 中的 `DATABASE_URL` 与 compose 中 service 名一致（`db`），并等待健康检查通过。\n- **端口冲突**：修改 compose 中的端口映射或停止占用端口的进程。\n- **拉取镜像慢**：可在 Docker 配置 registry mirror。\n\n## 安全提示\n\n- `.env` 已在 `.dockerignore` 中排除，请勿提交到 Git。\n- 不要在镜像中硬编码 API Key，使用环境变量注入。\n- 部署到 VPS 后建议在前置 Nginx / Caddy 上启用 HTTPS。\n- License 评估只是风险提示，不构成法律意见。\n",
+    "nginx_conf": "",
+    "target": "local",
+    "notes": [
+      "生成的 .env.example 仅含占位符，不包含真实密钥。"
+    ],
+    "has_existing_dockerfile": false,
+    "has_existing_compose": false,
+    "start_command": "docker compose up -d --build",
+    "stop_command": "docker compose down",
+    "logs_command": "docker compose logs -f",
+    "troubleshooting": [
+      "容器起不来：执行 `docker compose logs app` 查看启动错误，确认依赖镜像构建成功。",
+      "数据库连不上：检查 `.env` 中 `DATABASE_URL` 与 compose 中 service 名一致，并等待 db 健康检查通过。",
+      "端口冲突：修改 compose 中 ports 映射的宿主机端口，或停止占用该端口的进程。",
+      "拉镜像慢：在 Docker Desktop / daemon.json 中配置国内 registry mirror。"
+    ],
+    "legal_notice": "License 评估只是风险提示，不构成法律意见。",
+    "created_at": "2026-05-28T02:43:04.754373Z"
+  },
+  "deploy_8c33b4dd5014": {
+    "id": "deploy_8c33b4dd5014",
+    "decision_id": "decision_3a2a10101d0e",
+    "project_id": "proj_abd12200f1b8",
+    "detected_stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "dockerfile": "# syntax=docker/dockerfile:1.6\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n",
+    "docker_compose": "version: \"3.9\"\nservices:\n  app:\n    build: .\n    ports:\n      - \"8000:8000\"\n    environment:\n      DATABASE_URL: ${DATABASE_URL}\n      OPENAI_API_KEY: ${OPENAI_API_KEY}\n      OPENAI_BASE_URL: ${OPENAI_BASE_URL}\n      OPENAI_MODEL: ${OPENAI_MODEL}\n    depends_on:\n      - db\n      - redis\n\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: ${POSTGRES_USER}\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: ${POSTGRES_DB}\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    ports:\n      - \"5432:5432\"\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER}\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    healthcheck:\n      test: [\"CMD\", \"redis-cli\", \"ping\"]\n      interval: 10s\nvolumes:\n  pgdata:\n",
+    "env_example": "# Copy this file to .env and fill in real values. NEVER commit .env to git.\n# Placeholders only — replace with your actual configuration.\n\nPOSTGRES_USER=app\nPOSTGRES_PASSWORD=changeme-please\nPOSTGRES_DB=app\nDATABASE_URL=postgresql://app:changeme-please@db:5432/app\n\nOPENAI_API_KEY=your-openai-key-here\nOPENAI_BASE_URL=https://api.openai.com/v1\nOPENAI_MODEL=gpt-4o-mini\n\nREDIS_URL=redis://redis:6379/0\n",
+    "deploy_readme": "# FastAPI 部署\n\n技术栈：FastAPI, PostgreSQL, Redis\n\n## 准备\n\n1. 复制环境变量模板：\n   ```bash\n   cp .env.example .env\n   ```\n2. 在 `.env` 中填入真实配置（数据库密码、API Key 等）。\n\n## 启动\n\n```bash\ndocker compose up -d --build\n```\n\n服务地址：http://localhost:8000\n\n## 查看日志\n\n```bash\ndocker compose logs -f app\n```\n\n## 停止\n\n```bash\ndocker compose down\n```\n\n如需删除数据卷（会丢失数据库数据）：\n\n```bash\ndocker compose down -v\n```\n\n## 数据库迁移\n\n进入应用容器执行迁移命令：\n\n```bash\ndocker compose exec app <你的迁移命令>\n```\n\n## 常见错误排查\n\n- **容器起不来**：`docker compose logs app` 查看启动错误。\n- **数据库连不上**：确认 `.env` 中的 `DATABASE_URL` 与 compose 中 service 名一致（`db`），并等待健康检查通过。\n- **端口冲突**：修改 compose 中的端口映射或停止占用端口的进程。\n- **拉取镜像慢**：可在 Docker 配置 registry mirror。\n\n## 安全提示\n\n- `.env` 已在 `.dockerignore` 中排除，请勿提交到 Git。\n- 不要在镜像中硬编码 API Key，使用环境变量注入。\n- 部署到 VPS 后建议在前置 Nginx / Caddy 上启用 HTTPS。\n- License 评估只是风险提示，不构成法律意见。\n",
+    "nginx_conf": "",
+    "target": "local",
+    "notes": [
+      "生成的 .env.example 仅含占位符，不包含真实密钥。"
+    ],
+    "has_existing_dockerfile": false,
+    "has_existing_compose": false,
+    "start_command": "docker compose up -d --build",
+    "stop_command": "docker compose down",
+    "logs_command": "docker compose logs -f",
+    "troubleshooting": [
+      "容器起不来：执行 `docker compose logs app` 查看启动错误，确认依赖镜像构建成功。",
+      "数据库连不上：检查 `.env` 中 `DATABASE_URL` 与 compose 中 service 名一致，并等待 db 健康检查通过。",
+      "端口冲突：修改 compose 中 ports 映射的宿主机端口，或停止占用该端口的进程。",
+      "拉镜像慢：在 Docker Desktop / daemon.json 中配置国内 registry mirror。"
+    ],
+    "legal_notice": "License 评估只是风险提示，不构成法律意见。",
+    "created_at": "2026-05-28T02:43:04.765524Z"
+  }
+}

@@ -1,0 +1,1148 @@
+{
+  "score_9bcaca944265": {
+    "id": "score_9bcaca944265",
+    "project_id": "proj_32b73b655b1b",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 54.74,
+    "feature_match": 10.0,
+    "activity": 0.0,
+    "community": 8.49,
+    "license_score": 10.0,
+    "docker_score": 10.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [],
+    "reasons": [
+      "定位为开源自主智能体框架",
+      "支持构建与运行多种代理",
+      "提供 Dockerfile 与 Compose",
+      "MIT 许可，社区星标较高"
+    ],
+    "risks": [
+      "近 490 天未更新，活跃度偏低",
+      "技术栈未明确含 FastAPI/LangChain",
+      "多智能体编排能力描述不足"
+    ]
+  },
+  "score_c0a0f8f38b82": {
+    "id": "score_c0a0f8f38b82",
+    "project_id": "proj_b4afd13c8645",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 54.73,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 8.48,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Python 原生 AI Agent 框架",
+      "聚焦 LLM Agent 开发",
+      "MIT 许可，社区活跃度高",
+      "近期持续更新维护"
+    ],
+    "risks": [
+      "未见 Dockerfile 或 Compose",
+      "未体现多智能体编排能力",
+      "技术栈未显示 FastAPI/LangChain/AutoGen"
+    ]
+  },
+  "score_da1187bfcfaa": {
+    "id": "score_da1187bfcfaa",
+    "project_id": "proj_46948ec55ada",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 62.93,
+    "feature_match": 15.0,
+    "activity": 15.0,
+    "community": 7.93,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "开源AI Agent框架，契合代理需求",
+      "支持多代理工程化平台定位",
+      "社区活跃，最近2天内更新",
+      "MIT许可证，便于商用集成"
+    ],
+    "risks": [
+      "技术栈为TypeScript，偏离Python偏好",
+      "未见Dockerfile或Compose支持",
+      "未体现FastAPI、LangChain、AutoGen集成"
+    ]
+  },
+  "score_b0167d52a103": {
+    "id": "score_b0167d52a103",
+    "project_id": "proj_5dc34a3e0b44",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 52.24,
+    "feature_match": 10.0,
+    "activity": 10.0,
+    "community": 7.24,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "属于开源AI代理框架，契合需求",
+      "支持多代理式计划与审批执行",
+      "提供Python支持，适配偏好栈",
+      "内置测试、审查与验证流程"
+    ],
+    "risks": [
+      "未见Dockerfile或Compose支持",
+      "未体现FastAPI、LangChain、AutoGen",
+      "更偏代码开发流程，通用性有限"
+    ]
+  },
+  "score_be7b8db8b6ad": {
+    "id": "score_be7b8db8b6ad",
+    "project_id": "proj_7557e7b42464",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 63.03,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 6.78,
+    "license_score": 10.0,
+    "docker_score": 10.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐直接试用",
+    "tags": [],
+    "reasons": [
+      "面向AI代理框架与渗透流程",
+      "支持自主黑盒测试工作流",
+      "提供Dockerfile与Compose部署",
+      "Python项目，近期仍在更新"
+    ],
+    "risks": [
+      "偏安全测试场景，通用性有限",
+      "未体现FastAPI或LangChain集成",
+      "未明确多代理编排能力"
+    ]
+  },
+  "score_f485a8883ffa": {
+    "id": "score_f485a8883ffa",
+    "project_id": "proj_54f98334a908",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 43.56,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 6.56,
+    "license_score": 2.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "License 风险",
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为 AI Agent 框架，方向匹配",
+      "强调分布式边缘与低延迟编排",
+      "支持函数调用与 A2A 协议",
+      "项目近期仍在更新维护"
+    ],
+    "risks": [
+      "未见 Python/FastAPI/LangChain/AutoGen",
+      "未提供 Dockerfile 或 Compose",
+      "许可证未知，商用合规不明",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_27e69f12d9cf": {
+    "id": "score_27e69f12d9cf",
+    "project_id": "proj_0dae56908885",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 51.29,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 6.29,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "面向AI代理框架，支持聊天式编码",
+      "开源Apache-2.0，近期仍在更新",
+      "聚焦IoT设备代理，具自主执行特征"
+    ],
+    "risks": [
+      "未见Dockerfile或Compose，部署不便",
+      "技术栈未体现FastAPI/LangChain/AutoGen",
+      "更偏IoT场景，非通用多代理编排"
+    ]
+  },
+  "score_5682fabdce66": {
+    "id": "score_5682fabdce66",
+    "project_id": "proj_21e7dd5d7b46",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 52.38,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 6.13,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为AI Agent协作框架",
+      "主题含agent与llm，相关性高",
+      "Apache-2.0许可，便于商用",
+      "近期11天内更新，维护活跃"
+    ],
+    "risks": [
+      "未见Dockerfile或Compose",
+      "技术栈未体现Python或FastAPI",
+      "未明确多智能体编排能力"
+    ]
+  },
+  "score_1de66f538cf6": {
+    "id": "score_1de66f538cf6",
+    "project_id": "proj_d49fdfe717c0",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 52.26,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 6.01,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Python生态的轻量级Agent框架",
+      "支持多智能体协作与记忆能力",
+      "兼容主流LLM与MCP/SSE协议",
+      "Apache-2.0许可且近期活跃"
+    ],
+    "risks": [
+      "未见Dockerfile或Compose支持",
+      "未体现FastAPI或LangChain集成",
+      "与AutoGen技术栈匹配度不明"
+    ]
+  },
+  "score_24ea98d1771f": {
+    "id": "score_24ea98d1771f",
+    "project_id": "proj_2ef4029b54c8",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 47.98,
+    "feature_match": 15.0,
+    "activity": 10.0,
+    "community": 5.98,
+    "license_score": 2.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "License 风险",
+      "部署风险"
+    ],
+    "reasons": [
+      "收录大量AI代理框架与工具",
+      "涵盖LangChain等相关生态",
+      "可用于快速筛选开源候选"
+    ],
+    "risks": [
+      "项目是清单而非代理框架",
+      "无Dockerfile或Compose支持",
+      "许可证未明确，复用有风险",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_825b4b476c3f": {
+    "id": "score_825b4b476c3f",
+    "project_id": "proj_4914ed1bf18b",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 54.07,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.82,
+    "license_score": 2.0,
+    "docker_score": 10.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "License 风险"
+    ],
+    "reasons": [
+      "支持多智能体与工具调用",
+      "含Dockerfile与Compose，易部署",
+      "提供记忆、推理与MCP能力",
+      "项目近期活跃，近1天更新"
+    ],
+    "risks": [
+      "许可证未明确，商用风险高",
+      "技术栈未体现FastAPI或LangChain",
+      "区块链方向较重，可能偏需求",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_88996ec2d20e": {
+    "id": "score_88996ec2d20e",
+    "project_id": "proj_3f7d91393490",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 44.05,
+    "feature_match": 5.0,
+    "activity": 2.0,
+    "community": 5.8,
+    "license_score": 10.0,
+    "docker_score": 5.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [],
+    "reasons": [
+      "聚焦AI代理安全与网关能力",
+      "提供Dockerfile，便于容器化部署",
+      "Apache-2.0许可证，便于商用集成"
+    ],
+    "risks": [
+      "非代理编排或工作流引擎",
+      "技术栈未体现FastAPI或LangChain",
+      "近一年未更新，活跃度偏低"
+    ]
+  },
+  "score_a35d9ce9b3ee": {
+    "id": "score_a35d9ce9b3ee",
+    "project_id": "proj_8fb520686757",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 50.78,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.78,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Go 实现，属于 AI Agent 框架",
+      "支持多模态与工作流能力",
+      "MIT 许可，近期仍有更新"
+    ],
+    "risks": [
+      "技术栈不符，非 Python/FastAPI",
+      "未见 Dockerfile 或 Compose",
+      "未体现 LangChain 或 AutoGen 集成"
+    ]
+  },
+  "score_a08f94f1db94": {
+    "id": "score_a08f94f1db94",
+    "project_id": "proj_8ed48f04a1ee",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 45.77,
+    "feature_match": 5.0,
+    "activity": 10.0,
+    "community": 5.77,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "面向AI代理的DeFi工具包",
+      "兼容AutoGPT等多种代理框架",
+      "MIT许可，近50天内有更新"
+    ],
+    "risks": [
+      "不是通用代理编排或工作流引擎",
+      "未提供Dockerfile或Compose",
+      "技术栈未体现FastAPI或LangChain"
+    ]
+  },
+  "score_0fa8059a8ed2": {
+    "id": "score_0fa8059a8ed2",
+    "project_id": "proj_71109a4ec5dc",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 43.75,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.5,
+    "license_score": 2.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "License 风险",
+      "部署风险"
+    ],
+    "reasons": [
+      "聚合多种开源Agent框架示例",
+      "适合比较多智能体编排方案",
+      "近期有更新，项目活跃度尚可"
+    ],
+    "risks": [
+      "更像学习实验仓库，非平台产品",
+      "未见Dockerfile或Compose支持",
+      "许可证未知，商用合规有风险",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_7d5c5635987c": {
+    "id": "score_7d5c5635987c",
+    "project_id": "proj_e7e558a05906",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 48.66,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.41,
+    "license_score": 2.0,
+    "docker_score": 5.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "License 风险"
+    ],
+    "reasons": [
+      "定位为AI Agent框架，契合需求",
+      "含Dockerfile，便于容器化部署",
+      "含通用与软件工程助手场景",
+      "项目近期更新，维护活跃"
+    ],
+    "risks": [
+      "许可证未明确，商用风险高",
+      "未体现FastAPI/LangChain/AutoGen",
+      "未见多智能体编排信息",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_2d62bf9b7ede": {
+    "id": "score_2d62bf9b7ede",
+    "project_id": "proj_6509da83bc55",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 50.27,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.27,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为AI代理框架，契合需求",
+      "支持自主代理方向，主题相关",
+      "Apache-2.0许可，便于商用",
+      "近期有更新，项目活跃"
+    ],
+    "risks": [
+      "技术栈为Rust，偏离Python偏好",
+      "未见Dockerfile或Compose支持",
+      "未体现FastAPI、LangChain、AutoGen"
+    ]
+  },
+  "score_bb0610666da2": {
+    "id": "score_bb0610666da2",
+    "project_id": "proj_72a552352672",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 50.23,
+    "feature_match": 5.0,
+    "activity": 15.0,
+    "community": 5.23,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为开源AI代理框架",
+      "Git原生管理规则与记忆",
+      "MIT许可且近期仍在更新"
+    ],
+    "risks": [
+      "未体现多代理编排能力",
+      "未提供Docker或Compose",
+      "技术栈未见FastAPI或AutoGen"
+    ]
+  },
+  "score_79902dcc165f": {
+    "id": "score_79902dcc165f",
+    "project_id": "proj_c2d3cc96913d",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 56.47,
+    "feature_match": 15.0,
+    "activity": 5.0,
+    "community": 5.22,
+    "license_score": 10.0,
+    "docker_score": 5.0,
+    "docs_score": 10.0,
+    "stack_match": 1.25,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [],
+    "reasons": [
+      "定位为通用AI Agent框架",
+      "含Dockerfile，便于容器化部署",
+      "Apache-2.0许可，适合开源集成",
+      "主题含LLM，贴近智能体场景"
+    ],
+    "risks": [
+      "未体现多智能体编排能力",
+      "技术栈未见FastAPI或LangChain",
+      "116天未更新，活跃度一般"
+    ]
+  },
+  "score_4084e4765957": {
+    "id": "score_4084e4765957",
+    "project_id": "proj_cfed0bb7a2d4",
+    "idea_id": "idea_3254f9b07da9",
+    "total_score": 32.12,
+    "feature_match": 5.0,
+    "activity": 5.0,
+    "community": 5.12,
+    "license_score": 2.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "License 风险",
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为AI Agent框架，契合需求",
+      "支持可组合工作流，接近编排能力",
+      "开源项目，具备一定社区关注"
+    ],
+    "risks": [
+      "技术栈偏TypeScript，非首选Python",
+      "未见Dockerfile或Compose支持",
+      "许可证不明确，商用风险较高",
+      "License 评估只是风险提示，不构成法律意见"
+    ]
+  },
+  "score_d9552436f618": {
+    "id": "score_d9552436f618",
+    "project_id": "proj_9c45fd35e63b",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 52.03,
+    "feature_match": 11.25,
+    "activity": 5.0,
+    "community": 9.67,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "多智能体框架，契合编排需求",
+      "Python项目，符合首选技术栈",
+      "支持代理协作与任务分解",
+      "MIT许可证，便于商用集成"
+    ],
+    "risks": [
+      "未见FastAPI或Pydantic主栈",
+      "未明确基于LangChain实现",
+      "近126天未更新，活跃度一般"
+    ]
+  },
+  "score_806e0e58d272": {
+    "id": "score_806e0e58d272",
+    "project_id": "proj_2c39db2f459a",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 56.59,
+    "feature_match": 7.5,
+    "activity": 15.0,
+    "community": 9.09,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "明确支持多智能体编排",
+      "面向团队协作与代码代理",
+      "MIT许可且社区活跃度高",
+      "近期持续更新维护"
+    ],
+    "risks": [
+      "偏向Claude Code生态",
+      "技术栈与Python偏好不匹配",
+      "未见Docker或Compose支持"
+    ]
+  },
+  "score_d656ba9bb892": {
+    "id": "score_d656ba9bb892",
+    "project_id": "proj_c2fc492871e1",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 52.28,
+    "feature_match": 7.5,
+    "activity": 10.0,
+    "community": 8.67,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "聚焦轻量级多智能体编排",
+      "MIT许可证，开源可商用",
+      "Python生态，契合代理框架需求"
+    ],
+    "risks": [
+      "教育性项目，生产能力未强调",
+      "未体现FastAPI或Pydantic集成",
+      "无Docker文件，部署示例较少"
+    ]
+  },
+  "score_00430a78ea02": {
+    "id": "score_00430a78ea02",
+    "project_id": "proj_f3d8cc79391f",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 49.6,
+    "feature_match": 15.0,
+    "activity": 0.0,
+    "community": 8.49,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为开源自主智能体框架",
+      "支持多智能体与任务编排场景",
+      "Python生态契合代理开发需求",
+      "MIT许可证，社区关注度较高"
+    ],
+    "risks": [
+      "近490天未更新，维护活跃度低",
+      "未见FastAPI、Pydantic、LangChain信号",
+      "缺少Dockerfile与Compose部署文件"
+    ]
+  },
+  "score_815336e758ab": {
+    "id": "score_815336e758ab",
+    "project_id": "proj_8173ec60a21d",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 60.84,
+    "feature_match": 11.25,
+    "activity": 15.0,
+    "community": 8.48,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Python 与 Pydantic 栈高度匹配",
+      "明确定位为 AI Agent 框架",
+      "MIT 许可，便于商用集成",
+      "社区活跃，近期仍在更新"
+    ],
+    "risks": [
+      "未体现多智能体编排能力",
+      "未见 FastAPI 官方集成信息",
+      "缺少 Docker 与 Compose 配置"
+    ]
+  },
+  "score_a51d430c429e": {
+    "id": "score_a51d430c429e",
+    "project_id": "proj_d52dfded7fc5",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 53.32,
+    "feature_match": 3.75,
+    "activity": 15.0,
+    "community": 8.46,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "专注多智能体编排与协作",
+      "Python生态，契合代理框架需求",
+      "Apache-2.0许可，便于商用",
+      "项目活跃，近期仍在更新"
+    ],
+    "risks": [
+      "未体现FastAPI或Pydantic集成",
+      "未明确基于LangChain生态",
+      "缺少Docker与Compose支持"
+    ]
+  },
+  "score_83973094df02": {
+    "id": "score_83973094df02",
+    "project_id": "proj_abd12200f1b8",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 55.79,
+    "feature_match": 11.25,
+    "activity": 10.0,
+    "community": 8.43,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "明确是开源Agent框架，契合需求",
+      "支持函数调用、MCP与代码解释器",
+      "提供RAG等代理工作流能力",
+      "Apache-2.0许可，社区关注度高"
+    ],
+    "risks": [
+      "未体现FastAPI、Pydantic、LangChain栈",
+      "未明确多智能体编排能力",
+      "缺少Dockerfile与Compose示例"
+    ]
+  },
+  "score_6f79fe2b0a43": {
+    "id": "score_6f79fe2b0a43",
+    "project_id": "proj_50552efe14c2",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 57.01,
+    "feature_match": 7.5,
+    "activity": 15.0,
+    "community": 8.4,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "聚焦多智能体编排，契合需求",
+      "含实时看板与审计追踪",
+      "MIT许可，社区关注度高",
+      "近期活跃更新，维护状态好"
+    ],
+    "risks": [
+      "技术栈未体现FastAPI或Pydantic",
+      "未见Dockerfile与Compose支持",
+      "未明确基于LangChain实现"
+    ]
+  },
+  "score_d152bd106d9c": {
+    "id": "score_d152bd106d9c",
+    "project_id": "proj_e87c968b510f",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 34.86,
+    "feature_match": 7.5,
+    "activity": 5.0,
+    "community": 8.25,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "基于 Python，符合首选技术栈",
+      "面向 LLM 代理式渗透测试流程",
+      "支持多阶段任务编排与工具使用",
+      "MIT 许可，社区关注度高"
+    ],
+    "risks": [
+      "偏渗透测试场景，通用性有限",
+      "未体现 FastAPI、Pydantic、LangChain",
+      "近 93 天未更新，活跃度一般"
+    ]
+  },
+  "score_f24a3bdfb67e": {
+    "id": "score_f24a3bdfb67e",
+    "project_id": "proj_e73cbce78649",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 44.74,
+    "feature_match": 7.5,
+    "activity": 15.0,
+    "community": 8.13,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "开源协议宽松，近两周仍更新",
+      "聚焦计算机操作型智能体框架",
+      "与多智能体编排场景有一定相关性"
+    ],
+    "risks": [
+      "技术栈未体现FastAPI或Pydantic",
+      "未见Dockerfile与Compose，部署线索少",
+      "更偏GUI自动化，非通用工具调用框架"
+    ]
+  },
+  "score_85bac424a53f": {
+    "id": "score_85bac424a53f",
+    "project_id": "proj_68ed64240d8e",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 48.43,
+    "feature_match": 11.25,
+    "activity": 15.0,
+    "community": 8.07,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "支持多智能体编排与工作流",
+      "提供 Python SDK，契合首选栈",
+      "MIT 许可，社区活跃度高",
+      "近期持续更新，项目维护活跃"
+    ],
+    "risks": [
+      "未体现 FastAPI/Pydantic 深度集成",
+      "未见 LangChain 原生适配信息",
+      "仓库未提供 Docker/Compose"
+    ]
+  },
+  "score_b820c11b44a7": {
+    "id": "score_b820c11b44a7",
+    "project_id": "proj_fc884c7f5f7d",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 31.55,
+    "feature_match": 7.5,
+    "activity": 2.0,
+    "community": 7.94,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为零代码LLM代理框架",
+      "支持自动化代理工作流场景",
+      "MIT许可证，便于二次集成",
+      "社区关注度高，已有一定采用"
+    ],
+    "risks": [
+      "未体现FastAPI或Pydantic栈",
+      "未见Dockerfile或Compose支持",
+      "近223天未更新，活跃度偏低"
+    ]
+  },
+  "score_861453dc38f6": {
+    "id": "score_861453dc38f6",
+    "project_id": "proj_6435a34856a3",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 62.93,
+    "feature_match": 15.0,
+    "activity": 15.0,
+    "community": 7.93,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 0.0,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "定位为开源AI代理框架",
+      "支持多代理编排与工作流",
+      "社区活跃，最近两天有更新",
+      "MIT许可，便于商用集成"
+    ],
+    "risks": [
+      "技术栈为TypeScript，非Python",
+      "未见FastAPI、Pydantic、LangChain",
+      "缺少Dockerfile与Compose示例"
+    ]
+  },
+  "score_9f93f3aa4d36": {
+    "id": "score_9f93f3aa4d36",
+    "project_id": "proj_77f00c39ff5b",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 55.15,
+    "feature_match": 11.25,
+    "activity": 10.0,
+    "community": 7.79,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "聚焦 Android RPA 代理框架",
+      "含 agents 与自动化相关主题",
+      "MIT 许可，社区关注度较高"
+    ],
+    "risks": [
+      "非 Python/FastAPI/Pydantic 栈",
+      "偏移动自动化，非通用 LLM Agent",
+      "缺少 Docker/Compose，部署集成弱"
+    ]
+  },
+  "score_de68a0f17cac": {
+    "id": "score_de68a0f17cac",
+    "project_id": "proj_218f1df00f8d",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 25.55,
+    "feature_match": 3.75,
+    "activity": 0.0,
+    "community": 7.69,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Python框架，MIT许可证",
+      "聚焦游戏智能体开发",
+      "含计算机视觉与强化学习能力"
+    ],
+    "risks": [
+      "非LLM/多智能体编排框架",
+      "与FastAPI、Pydantic、LangChain不匹配",
+      "近四年未更新，活跃度低"
+    ]
+  },
+  "score_76130cbc14da": {
+    "id": "score_76130cbc14da",
+    "project_id": "proj_e40549f54878",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 48.28,
+    "feature_match": 7.5,
+    "activity": 2.0,
+    "community": 7.67,
+    "license_score": 10.0,
+    "docker_score": 5.0,
+    "docs_score": 10.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [],
+    "reasons": [
+      "明确支持多智能体搜索编排",
+      "与需求中的Agent框架高度相关",
+      "Apache-2.0许可，便于商用",
+      "提供Dockerfile，部署门槛较低"
+    ],
+    "risks": [
+      "近327天未更新，活跃度偏低",
+      "偏搜索场景，通用工作流有限",
+      "技术栈未体现FastAPI或Pydantic"
+    ]
+  },
+  "score_325f5c1c9fcb": {
+    "id": "score_325f5c1c9fcb",
+    "project_id": "proj_c03e596c0b52",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 48.02,
+    "feature_match": 11.25,
+    "activity": 15.0,
+    "community": 7.66,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "聚焦多智能体编排框架",
+      "Python生态，契合首选技术栈",
+      "Apache-2.0许可，便于商用",
+      "近期仍在更新，项目活跃"
+    ],
+    "risks": [
+      "未体现FastAPI或Pydantic集成",
+      "未明确LangChain兼容性",
+      "缺少Docker与Compose示例"
+    ]
+  },
+  "score_abdb748131ac": {
+    "id": "score_abdb748131ac",
+    "project_id": "proj_666f29629776",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 29.27,
+    "feature_match": 7.5,
+    "activity": 0.0,
+    "community": 7.66,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 1.11,
+    "complexity": 3.0,
+    "recommendation": "可参考但不建议直接使用",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "面向LLM智能体框架场景",
+      "支持多模态与工具式操作",
+      "MIT许可证，便于二次集成"
+    ],
+    "risks": [
+      "偏手机应用自动化，通用性弱",
+      "近434天未更新，维护活跃度低",
+      "非Python/FastAPI主栈不明确"
+    ]
+  },
+  "score_ca76670a854a": {
+    "id": "score_ca76670a854a",
+    "project_id": "proj_26926079d872",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 46.85,
+    "feature_match": 11.25,
+    "activity": 15.0,
+    "community": 7.6,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 0.0,
+    "stack_match": 0.0,
+    "complexity": 3.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "支持多智能体编排与任务DAG",
+      "原生集成MCP与实时追踪",
+      "MIT许可，社区活跃度较高"
+    ],
+    "risks": [
+      "技术栈为TypeScript，偏离Python偏好",
+      "未体现FastAPI、Pydantic、LangChain集成",
+      "无Dockerfile与Compose，部署线索少"
+    ]
+  },
+  "score_59b3194f026e": {
+    "id": "score_59b3194f026e",
+    "project_id": "proj_04dcd585b85a",
+    "idea_id": "idea_79efcbaeea17",
+    "total_score": 48.19,
+    "feature_match": 7.5,
+    "activity": 10.0,
+    "community": 7.58,
+    "license_score": 10.0,
+    "docker_score": 0.0,
+    "docs_score": 7.0,
+    "stack_match": 1.11,
+    "complexity": 5.0,
+    "recommendation": "推荐二次开发",
+    "tags": [
+      "部署风险"
+    ],
+    "reasons": [
+      "Python开源，MIT许可友好",
+      "面向LLM代理与任务编排",
+      "代码优先，支持工具执行",
+      "适合数据分析类代理流程"
+    ],
+    "risks": [
+      "偏重数据分析，通用性有限",
+      "未体现FastAPI或Pydantic栈",
+      "近65天未更新，活跃度一般"
+    ]
+  }
+}

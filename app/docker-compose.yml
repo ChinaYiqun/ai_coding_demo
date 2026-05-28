@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: ai-coding-backend:latest
+    container_name: ai-coding-backend
+    env_file:
+      - .env
+    environment:
+      - PORT=7777
+    ports:
+      - "7777:7777"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;urllib.request.urlopen('http://127.0.0.1:7777/health',timeout=3);sys.exit(0)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_BACKEND_URL: ${NEXT_PUBLIC_BACKEND_URL:-http://localhost:7777}
+    image: ai-coding-frontend:latest
+    container_name: ai-coding-frontend
+    env_file:
+      - .env
+    environment:
+      - BACKEND_URL=http://backend:7777
+      - NODE_ENV=production
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "7000:7000"
+    restart: unless-stopped

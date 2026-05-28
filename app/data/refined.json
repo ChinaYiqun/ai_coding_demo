@@ -1,0 +1,1251 @@
+{
+  "refined_650c55a1af8b": {
+    "id": "refined_650c55a1af8b",
+    "decision_id": "decision_65bd6ce4187f",
+    "idea_id": "idea_3254f9b07da9",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发\n\n## 产品类型\n\n- Agent 开发平台\n- AI Agent 开发框架\n\n## 目标用户\n\n- AI 应用开发者\n- 自动化工程师\n- 独立开发者\n- 技术团队\n\n## MVP 功能\n\n- Agent 创建与配置\n- 多工具集成与函数调用\n- 工作流编排与任务执行\n- 提示词管理与版本控制\n- 模型接入与参数配置\n- Docker 部署与运行环境管理\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 GH05TCREW/pentestagent (https://github.com/GH05TCREW/pentestagent) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 创建与配置",
+      "多工具集成与函数调用",
+      "工作流编排与任务执行",
+      "提示词管理与版本控制",
+      "模型接入与参数配置",
+      "Docker 部署与运行环境管理"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 创建与配置」",
+        "scope": "实现 Agent 创建与配置 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 创建与配置，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「多工具集成与函数调用」",
+        "scope": "实现 多工具集成与函数调用 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多工具集成与函数调用，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「工作流编排与任务执行」",
+        "scope": "实现 工作流编排与任务执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流编排与任务执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「提示词管理与版本控制」",
+        "scope": "实现 提示词管理与版本控制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 提示词管理与版本控制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「模型接入与参数配置」",
+        "scope": "实现 模型接入与参数配置 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型接入与参数配置，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「Docker 部署与运行环境管理」",
+        "scope": "实现 Docker 部署与运行环境管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署与运行环境管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 GH05TCREW/pentestagent 提供基础能力，但缺失：Agent 创建与配置、多工具集成与函数调用、工作流编排与任务执行"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 Python",
+      "已有：Dockerfile 容器化能力",
+      "已有：docker-compose 编排"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 创建与配置",
+      "缺失：多工具集成与函数调用",
+      "缺失：工作流编排与任务执行",
+      "缺失：提示词管理与版本控制",
+      "缺失：模型接入与参数配置",
+      "缺失：Docker 部署与运行环境管理"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 创建与配置」",
+      "任务 2：实现「多工具集成与函数调用」",
+      "任务 3：实现「工作流编排与任务执行」",
+      "任务 4：实现「提示词管理与版本控制」",
+      "任务 5：实现「模型接入与参数配置」",
+      "任务 6：实现「Docker 部署与运行环境管理」"
+    ],
+    "risks": [
+      "偏安全测试场景，通用性有限",
+      "未体现FastAPI或LangChain集成",
+      "未明确多代理编排能力",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 创建与配置」",
+        "任务 2：实现「多工具集成与函数调用」",
+        "任务 3：实现「工作流编排与任务执行」",
+        "任务 4：实现「提示词管理与版本控制」",
+        "任务 5：实现「模型接入与参数配置」"
+      ],
+      "p1": [
+        "任务 6：实现「Docker 部署与运行环境管理」",
+        "任务 7：Docker 化部署"
+      ],
+      "p2": []
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:33:34.787851Z"
+  },
+  "refined_3871c365ebf7": {
+    "id": "refined_3871c365ebf7",
+    "decision_id": "decision_3a2a10101d0e",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 QwenLM/Qwen-Agent (https://github.com/QwenLM/Qwen-Agent) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 QwenLM/Qwen-Agent 提供基础能力，但缺失：Agent 生命周期管理、工具调用与函数调用集成、多 Agent 编排与协作",
+      "已有项目无 Dockerfile，需要补充容器化",
+      "已有项目风险标签：部署风险"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 Python"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 生命周期管理",
+      "缺失：工具调用与函数调用集成",
+      "缺失：多 Agent 编排与协作",
+      "缺失：工作流定义与执行",
+      "缺失：记忆管理与上下文注入",
+      "缺失：模型提供商统一接入",
+      "缺失：插件扩展机制",
+      "缺失：Docker 部署支持",
+      "缺失：Dockerfile 容器化"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "未体现FastAPI、Pydantic、LangChain栈",
+      "未明确多智能体编排能力",
+      "缺少Dockerfile与Compose示例",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:42:51.475876Z"
+  },
+  "refined_8e8db2074290": {
+    "id": "refined_8e8db2074290",
+    "decision_id": "decision_c26586fac3c7",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [],
+    "gap_analysis_existing": [],
+    "gap_analysis_missing": [],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:44:02.441360Z"
+  },
+  "refined_f2f1cbcd6e82": {
+    "id": "refined_f2f1cbcd6e82",
+    "decision_id": "decision_9492de40ed81",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 VoltAgent/voltagent (https://github.com/VoltAgent/voltagent) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 VoltAgent/voltagent 提供基础能力，但缺失：Agent 生命周期管理、工具调用与函数调用集成、多 Agent 编排与协作",
+      "已有项目无 Dockerfile，需要补充容器化",
+      "已有项目风险标签：部署风险"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 TypeScript, Node.js"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 生命周期管理",
+      "缺失：工具调用与函数调用集成",
+      "缺失：多 Agent 编排与协作",
+      "缺失：工作流定义与执行",
+      "缺失：记忆管理与上下文注入",
+      "缺失：模型提供商统一接入",
+      "缺失：插件扩展机制",
+      "缺失：Docker 部署支持",
+      "缺失：Dockerfile 容器化"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "技术栈为TypeScript，非Python",
+      "未见FastAPI、Pydantic、LangChain",
+      "缺少Dockerfile与Compose示例",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:48:52.837959Z"
+  },
+  "refined_8219f1a3ebb9": {
+    "id": "refined_8219f1a3ebb9",
+    "decision_id": "decision_9492de40ed81",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 VoltAgent/voltagent (https://github.com/VoltAgent/voltagent) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 VoltAgent/voltagent 提供基础能力，但缺失：Agent 生命周期管理、工具调用与函数调用集成、多 Agent 编排与协作",
+      "已有项目无 Dockerfile，需要补充容器化",
+      "已有项目风险标签：部署风险"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 TypeScript, Node.js"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 生命周期管理",
+      "缺失：工具调用与函数调用集成",
+      "缺失：多 Agent 编排与协作",
+      "缺失：工作流定义与执行",
+      "缺失：记忆管理与上下文注入",
+      "缺失：模型提供商统一接入",
+      "缺失：插件扩展机制",
+      "缺失：Docker 部署支持",
+      "缺失：Dockerfile 容器化"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "技术栈为TypeScript，非Python",
+      "未见FastAPI、Pydantic、LangChain",
+      "缺少Dockerfile与Compose示例",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:49:01.541364Z"
+  },
+  "refined_7e8fadbe643f": {
+    "id": "refined_7e8fadbe643f",
+    "decision_id": "decision_9492de40ed81",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 VoltAgent/voltagent (https://github.com/VoltAgent/voltagent) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 VoltAgent/voltagent 提供基础能力，但缺失：Agent 生命周期管理、工具调用与函数调用集成、多 Agent 编排与协作",
+      "已有项目无 Dockerfile，需要补充容器化",
+      "已有项目风险标签：部署风险"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 TypeScript, Node.js"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 生命周期管理",
+      "缺失：工具调用与函数调用集成",
+      "缺失：多 Agent 编排与协作",
+      "缺失：工作流定义与执行",
+      "缺失：记忆管理与上下文注入",
+      "缺失：模型提供商统一接入",
+      "缺失：插件扩展机制",
+      "缺失：Docker 部署支持",
+      "缺失：Dockerfile 容器化"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "技术栈为TypeScript，非Python",
+      "未见FastAPI、Pydantic、LangChain",
+      "缺少Dockerfile与Compose示例",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:49:06.260766Z"
+  },
+  "refined_2460d54f7fec": {
+    "id": "refined_2460d54f7fec",
+    "decision_id": "decision_46832aaa8d8f",
+    "idea_id": "idea_79efcbaeea17",
+    "prd_markdown": "# 产品需求文档\n\n## 想法描述\n\nAgent 开发框架\n\n## 产品类型\n\n- Agent 开发框架\n- 开源 AI Agent 框架\n\n## 目标用户\n\n- AI 应用开发者\n- LLM 工程师\n- 智能体平台开发团队\n- 开源社区贡献者\n\n## MVP 功能\n\n- Agent 生命周期管理\n- 工具调用与函数调用集成\n- 多 Agent 编排与协作\n- 工作流定义与执行\n- 记忆管理与上下文注入\n- 模型提供商统一接入\n- 插件扩展机制\n- Docker 部署支持\n\n## 默认值\n\n- 登录：邮箱登录或 GitHub 登录\n- 数据库：PostgreSQL\n- 部署：Docker Compose\n- AI 模型：可配置 LLM Provider（OpenAI 兼容）\n- 文件存储：本地存储或 S3 兼容存储二选一\n\n## 二开依据\n\n基于 cft0808/edict (https://github.com/cft0808/edict) 进行二次开发。\n\n## 非目标\n\n- 不在 MVP 范围：多租户、企业级权限、付费、团队协作\n",
+    "feature_list": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "user_flows": [
+      "用户进入产品 -> 注册或匿名 -> 使用核心功能 -> 查看结果 -> 导出/分享"
+    ],
+    "pages": [
+      "首页",
+      "需求输入页",
+      "结果展示页",
+      "用户中心"
+    ],
+    "api_draft": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "desc": "用户登录"
+      },
+      {
+        "method": "POST",
+        "path": "/api/projects",
+        "desc": "创建项目"
+      },
+      {
+        "method": "GET",
+        "path": "/api/projects/{id}",
+        "desc": "项目详情"
+      }
+    ],
+    "db_models": [
+      {
+        "name": "User",
+        "fields": [
+          "id",
+          "email",
+          "created_at"
+        ]
+      },
+      {
+        "name": "Project",
+        "fields": [
+          "id",
+          "user_id",
+          "name",
+          "data",
+          "created_at"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "任务 1：实现「Agent 生命周期管理」",
+        "scope": "实现 Agent 生命周期管理 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Agent 生命周期管理，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 2：实现「工具调用与函数调用集成」",
+        "scope": "实现 工具调用与函数调用集成 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工具调用与函数调用集成，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 3：实现「多 Agent 编排与协作」",
+        "scope": "实现 多 Agent 编排与协作 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 多 Agent 编排与协作，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 4：实现「工作流定义与执行」",
+        "scope": "实现 工作流定义与执行 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 工作流定义与执行，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 5：实现「记忆管理与上下文注入」",
+        "scope": "实现 记忆管理与上下文注入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 记忆管理与上下文注入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 6：实现「模型提供商统一接入」",
+        "scope": "实现 模型提供商统一接入 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 模型提供商统一接入，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 7：实现「插件扩展机制」",
+        "scope": "实现 插件扩展机制 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 插件扩展机制，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 8：实现「Docker 部署支持」",
+        "scope": "实现 Docker 部署支持 的核心流程，包括前端表单、后端 API 和数据存储",
+        "acceptance": "用户可以完成 Docker 部署支持，结果持久化到数据库，刷新后仍存在"
+      },
+      {
+        "title": "任务 9：Docker 化部署",
+        "scope": "编写 Dockerfile 和 docker-compose.yml，提供 .env.example",
+        "acceptance": "执行 `docker compose up -d --build` 后可访问服务"
+      }
+    ],
+    "acceptance_criteria": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "acceptance": [
+      "覆盖核心功能的端到端流程",
+      "使用 PostgreSQL 持久化数据",
+      "通过 Docker Compose 一键启动",
+      "提供 .env.example，无真实密钥"
+    ],
+    "gap_analysis": [
+      "已有项目 cft0808/edict 提供基础能力，但缺失：Agent 生命周期管理、工具调用与函数调用集成、多 Agent 编排与协作",
+      "已有项目无 Dockerfile，需要补充容器化",
+      "已有项目风险标签：部署风险"
+    ],
+    "gap_analysis_existing": [
+      "已有：技术栈 Python"
+    ],
+    "gap_analysis_missing": [
+      "缺失：Agent 生命周期管理",
+      "缺失：工具调用与函数调用集成",
+      "缺失：多 Agent 编排与协作",
+      "缺失：工作流定义与执行",
+      "缺失：记忆管理与上下文注入",
+      "缺失：模型提供商统一接入",
+      "缺失：插件扩展机制",
+      "缺失：Docker 部署支持",
+      "缺失：Dockerfile 容器化"
+    ],
+    "modules_to_modify": [
+      "待补充"
+    ],
+    "modules_to_add": [
+      "任务 1：实现「Agent 生命周期管理」",
+      "任务 2：实现「工具调用与函数调用集成」",
+      "任务 3：实现「多 Agent 编排与协作」",
+      "任务 4：实现「工作流定义与执行」",
+      "任务 5：实现「记忆管理与上下文注入」",
+      "任务 6：实现「模型提供商统一接入」",
+      "任务 7：实现「插件扩展机制」",
+      "任务 8：实现「Docker 部署支持」"
+    ],
+    "risks": [
+      "技术栈未体现FastAPI或Pydantic",
+      "未见Dockerfile与Compose支持",
+      "未明确基于LangChain实现",
+      "License 评估只是风险提示，不构成法律意见。"
+    ],
+    "iteration_plan": {
+      "mvp": [
+        "任务 1：实现「Agent 生命周期管理」",
+        "任务 2：实现「工具调用与函数调用集成」",
+        "任务 3：实现「多 Agent 编排与协作」",
+        "任务 4：实现「工作流定义与执行」",
+        "任务 5：实现「记忆管理与上下文注入」"
+      ],
+      "p1": [
+        "任务 6：实现「模型提供商统一接入」",
+        "任务 7：实现「插件扩展机制」",
+        "任务 8：实现「Docker 部署支持」"
+      ],
+      "p2": [
+        "任务 9：Docker 化部署"
+      ]
+    },
+    "defaults_applied": [
+      "默认登录方式：邮箱登录或 GitHub 登录",
+      "默认数据库：PostgreSQL",
+      "默认部署方式：Docker Compose",
+      "默认 AI 模型策略：可配置 LLM Provider（OpenAI 兼容）",
+      "默认文件存储：本地存储或 S3 兼容存储二选一"
+    ],
+    "created_at": "2026-05-28T02:49:17.213001Z"
+  }
+}

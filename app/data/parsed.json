@@ -1,0 +1,277 @@
+{
+  "req_d9be50fbd46d": {
+    "id": "req_d9be50fbd46d",
+    "idea_id": "idea_3254f9b07da9",
+    "product_type": [
+      "AI Agent 开发平台",
+      "智能体开发框架"
+    ],
+    "target_users": [
+      "AI 应用开发者",
+      "LLM 工程师",
+      "自动化工作流开发者",
+      "开源项目使用者"
+    ],
+    "core_objects": [
+      "Agent",
+      "工具调用",
+      "工作流",
+      "提示词",
+      "模型配置",
+      "任务执行记录"
+    ],
+    "core_features": [
+      "Agent 创建与配置",
+      "多工具集成与函数调用",
+      "工作流编排与任务执行",
+      "对话上下文与记忆管理",
+      "调试、日志与运行监控",
+      "Docker 化部署"
+    ],
+    "ai_capabilities": [
+      "大语言模型集成",
+      "任务规划与执行",
+      "工具使用与 API 调用",
+      "多轮对话理解",
+      "检索增强生成（RAG）",
+      "Agent memory"
+    ],
+    "possible_stack": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "AutoGen",
+      "OpenAI API compatible models",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "search_keywords": [
+      "ai agent framework",
+      "llm agent platform",
+      "autonomous agent open source",
+      "multi agent orchestration",
+      "agent workflow builder",
+      "dockerized ai agent"
+    ],
+    "assumptions": [
+      "需求较宽泛，默认理解为通用型 Agent 开发平台",
+      "默认优先选择开源框架与组件",
+      "默认需要支持 Docker 部署",
+      "默认包含基础的工作流编排、工具调用和日志监控能力",
+      "默认技术栈以 Python 生态为主"
+    ],
+    "created_at": "2026-05-28T02:30:51.758192Z"
+  },
+  "req_e42d8100fd18": {
+    "id": "req_e42d8100fd18",
+    "idea_id": "idea_3254f9b07da9",
+    "product_type": [
+      "Agent 开发平台",
+      "AI Agent 开发框架"
+    ],
+    "target_users": [
+      "AI 应用开发者",
+      "自动化工程师",
+      "独立开发者",
+      "技术团队"
+    ],
+    "core_objects": [
+      "Agent",
+      "工具调用",
+      "工作流",
+      "提示词",
+      "模型配置",
+      "任务执行"
+    ],
+    "core_features": [
+      "Agent 创建与配置",
+      "多工具集成与函数调用",
+      "工作流编排与任务执行",
+      "提示词管理与版本控制",
+      "模型接入与参数配置",
+      "Docker 部署与运行环境管理"
+    ],
+    "ai_capabilities": [
+      "大语言模型集成",
+      "任务规划与执行",
+      "工具使用与函数调用",
+      "多轮对话",
+      "上下文管理",
+      "可扩展的 Agent 能力开发"
+    ],
+    "possible_stack": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "AutoGen",
+      "OpenAI-compatible API",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "search_keywords": [
+      "ai agent framework",
+      "llm agent platform",
+      "autonomous agent open source",
+      "multi agent orchestration",
+      "agent workflow engine",
+      "dockerized ai agent"
+    ],
+    "assumptions": [
+      "假设该需求指向通用型 Agent 开发平台而非特定行业应用",
+      "假设优先选择开源框架与可自托管方案",
+      "假设需要支持 Docker 容器化部署",
+      "假设默认后端技术栈可采用 Python 生态",
+      "假设需要兼容主流大语言模型 API"
+    ],
+    "created_at": "2026-05-28T02:30:52.840858Z"
+  },
+  "req_6e4a2559fe0b": {
+    "id": "req_6e4a2559fe0b",
+    "idea_id": "idea_79efcbaeea17",
+    "product_type": [
+      "Agent 开发框架",
+      "开源 AI Agent 应用开发平台"
+    ],
+    "target_users": [
+      "AI 应用开发者",
+      "LLM 工程师",
+      "智能体框架研究者",
+      "需要快速构建 Agent 系统的团队"
+    ],
+    "core_objects": [
+      "Agent",
+      "工具调用模块",
+      "工作流",
+      "记忆模块",
+      "模型适配层",
+      "任务执行器",
+      "多 Agent 协作单元"
+    ],
+    "core_features": [
+      "Agent 生命周期管理",
+      "多模型接入与统一调用接口",
+      "工具注册与函数调用",
+      "工作流编排与任务调度",
+      "记忆管理与上下文存储",
+      "多 Agent 协作机制",
+      "可观测性与日志追踪",
+      "插件化扩展架构",
+      "Docker 部署支持"
+    ],
+    "ai_capabilities": [
+      "大语言模型推理集成",
+      "任务规划与分解",
+      "工具使用与函数调用",
+      "上下文记忆与检索增强",
+      "多 Agent 协同决策",
+      "自然语言指令执行"
+    ],
+    "possible_stack": [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "LlamaIndex",
+      "OpenAI-compatible API",
+      "Redis",
+      "PostgreSQL",
+      "Docker",
+      "Celery",
+      "RabbitMQ"
+    ],
+    "search_keywords": [
+      "agent framework",
+      "llm agent framework",
+      "multi-agent orchestration",
+      "ai agent platform",
+      "tool calling framework",
+      "agent workflow engine",
+      "open source autonomous agent",
+      "dockerized agent framework"
+    ],
+    "assumptions": [
+      "默认面向通用 LLM Agent 开发场景",
+      "默认优先选择开源技术栈",
+      "默认需要支持 Docker 容器化部署",
+      "默认需要后端 API 服务能力",
+      "默认需要支持至少一种记忆存储方案",
+      "默认需要兼容 OpenAI-style 模型接口"
+    ],
+    "created_at": "2026-05-28T02:40:48.186706Z"
+  },
+  "req_a1458b06e3cb": {
+    "id": "req_a1458b06e3cb",
+    "idea_id": "idea_79efcbaeea17",
+    "product_type": [
+      "Agent 开发框架",
+      "开源 AI Agent 框架"
+    ],
+    "target_users": [
+      "AI 应用开发者",
+      "LLM 工程师",
+      "智能体平台开发团队",
+      "开源社区贡献者"
+    ],
+    "core_objects": [
+      "Agent",
+      "工具/Tools",
+      "任务/Task",
+      "工作流/Workflow",
+      "模型接口/LLM Provider",
+      "记忆/Memory",
+      "插件/Plugin"
+    ],
+    "core_features": [
+      "Agent 生命周期管理",
+      "工具调用与函数调用集成",
+      "多 Agent 编排与协作",
+      "工作流定义与执行",
+      "记忆管理与上下文注入",
+      "模型提供商统一接入",
+      "插件扩展机制",
+      "Docker 部署支持"
+    ],
+    "ai_capabilities": [
+      "大语言模型调用",
+      "任务规划与执行",
+      "工具使用",
+      "多轮对话上下文管理",
+      "检索增强生成（RAG）",
+      "多 Agent 协作",
+      "函数调用/Function Calling"
+    ],
+    "possible_stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "LangChain",
+      "LlamaIndex",
+      "OpenAI API compatible interface",
+      "Redis",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "search_keywords": [
+      "agent framework",
+      "llm agent framework",
+      "multi-agent orchestration",
+      "ai agent workflow",
+      "tool calling framework",
+      "open source agent platform",
+      "autonomous agent framework",
+      "dockerized llm agent"
+    ],
+    "assumptions": [
+      "默认面向通用 AI Agent 开发场景",
+      "默认优先选择开源技术栈",
+      "默认需要支持 Docker 容器化部署",
+      "默认支持主流 LLM 提供商的统一接入",
+      "默认包含工作流编排与工具调用能力",
+      "默认后端技术栈以 Python 生态为主",
+      "default to PostgreSQL for persistent storage",
+      "default to Redis for cache or short-term memory"
+    ],
+    "created_at": "2026-05-28T02:40:48.297031Z"
+  }
+}
